@@ -23,6 +23,7 @@ function getGeminiClient(): GoogleGenAI {
     ai = new GoogleGenAI({
       apiKey,
       httpOptions: {
+                ...(process.env.GEMINI_BASE_URL ? { baseUrl: process.env.GEMINI_BASE_URL } : {}),
         headers: {
           "User-Agent": "aistudio-build",
         },
